@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Darwinismo Social — Galeria HTTP</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, sans-serif;
+      background: linear-gradient(180deg, #0b1024, #0f172a 40%, #0b1024);
+      color: #e5e7eb;
+    }
+    header {
+      text-align: center;
+      padding: 30px;
+      background: rgba(17,24,39,0.8);
+      border-bottom: 1px solid rgba(148,163,184,0.2);
+    }
+    header h1 { margin: 0; font-size: 2em; }
+    header p { margin-top: 8px; color: #94a3b8; }
+
+    section {
+      background: rgba(17,24,39,0.8);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 950px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    section h2 { margin-top: 0; color: #22d3ee; }
+
+    #gallery { display: flex; flex-wrap: wrap; justify-content: center; }
+    #gallery div { text-align: center; margin: 10px; }
+    #gallery img {
+      max-width: 220px;
+      border-radius: 10px;
+      border: 2px solid rgba(148,163,184,0.3);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    }
+    #gallery b { display: block; margin-top: 5px; color: #a78bfa; }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: #0b1224;
+      color: #e5e7eb;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+    button:hover { background: #1e293b; }
+
+    input[type=text] {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148,163,184,0.3);
+      background: #0b1224;
+      color: #e5e7eb;
+      margin: 10px 0;
+      width: 80%;
+    }
+
+    pre {
+      background: #0b1224;
+      padding: 12px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      border: 1px dashed rgba(148,163,184,0.4);
+      font-size: 14px;
+      max-height: 300px;
+      overflow: auto;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Darwinismo Social</h1>
+    <p>Uma análise crítica da aplicação da teoria evolutiva às sociedades humanas</p>
+  </header>
+
+  <section>
+    <h2>Resumo teórico</h2>
+    <p>
+     A aplicação da teoria evolutiva às sociedades humanas, frequentemente sob a égide do Darwinismo Social, constitui um dos mais perniciosos desvios científicos da história. Ao transpor, de forma simplista e mecânica, conceitos como "seleção natural" e "sobrevivência do mais apto" para o tecido social, essa abordagem serviu principalmente para legitimar atrocidades. Imperialismo, eugenia, racismo científico e a exploração capitalista selvagem encontraram neste pseudo-evangelho biológico uma justificativa aparentemente robusta para a opressão, argumentando que a dominação de povos e classes era um resultado natural e inevitável, e até mesmo desejável, da "evolução" social. Esta deturpação não apenas ignorou a complexidade da cultura humana, mas também perverteu o cerne da teoria darwiniana, que descreve um processo cego e amoral, não um imperativo ético.
+
+Uma análise crítica contemporânea rejeita esse determinismo biológico e reconhece que as sociedades humanas operam sob lógicas radicalmente distintas das dos ecossistemas naturais. A evolução cultural, diferentemente da biológica, é lamarckiana: o conhecimento e as conquistas adquiridas por uma geração podem ser transmitidas rapidamente através da educação e da cultura, não dependendo de lenta herança genética. Valores como cooperação, solidariedade e compaixão, frequentemente vistas como "contra-natura" por uma leitura distorcida da evolução, são, na verdade, pilares fundamentais do sucesso adaptativo da nossa espécie, permitindo a formação de grupos complexos e coesos. Portanto, reduzir as dinâmicas sociais—como a pobreza, a desigualdade ou a guerra—a meros reflexos de uma suposta luta pela existência é não apenas cientificamente impreciso, mas também uma abdicação da nossa responsabilidade moral de construir um mundo mais justo através da razão e da ética, e não da suposta imposição de uma "natureza" cruel e imutável.
+
+
+    </p>
+  </section>
+
+  <section>
+    <h2>Métodos HTTP</h2>
+    <p>Use os botões abaixo para manipular a galeria de imagens, simulando as ações de <b>GET, POST, PUT, PATCH e DELETE</b>:</p>
+    <input type="text" id="imgUrl" placeholder="Cole aqui a URL de uma imagem (ex: https://picsum.photos/300/200)">
+    <br>
+    <button onclick="getImages()">GET (Obter imagens)</button>
+    <button onclick="postImage()">POST (Adicionar imagem)</button>
+    <button onclick="putImage()">PUT (Substituir primeira imagem)</button>
+    <button onclick="patchImage()">PATCH (Alterar título da primeira imagem)</button>
+    <button onclick="deleteImage()">DELETE (Remover última imagem)</button>
+    <h3>Resultado:</h3>
+    <pre id="output">Clique em um botão...</pre>
+  </section>
+
+  <section>
+    <h2>Galeria de Figuras Históricas</h2>
+    <div id="gallery"></div>
+  </section>
+
+  <script>
+    let imagens = [
+      { id: 1, url: "https://i.pinimg.com/736x/28/ca/86/28ca8677c484df17e0075fddb103384f.jpg", titulo: "Imagem ilustrativa (Evolução)" },
+      { id: 2, url: "https://i.pinimg.com/736x/26/0d/87/260d87e260c9e19dacd0c6cc9c968e78.jpg", titulo: "Imagem ilustrativa (Darwin)" },
+      { id: 3, url: "https://i.pinimg.com/736x/d0/22/c3/d022c388c7c107733bf122f6aa7e472c.jpg", titulo: "Imagem ilustrativa (Darwin)" }
+    ];
+    let contadorId = 3;
+
+    function renderGallery() {
+      const galeria = document.getElementById("gallery");
+      galeria.innerHTML = "";
+      imagens.forEach(img => {
+        let el = document.createElement("div");
+        el.innerHTML = `<img src="${img.url}" alt="${img.titulo}"><b>${img.titulo}</b>`;
+        galeria.appendChild(el);
+      });
+    }
+
+    function getImages() {
+      renderGallery();
+      document.getElementById("output").textContent =
+        "GET → Imagens recuperadas:\n" + JSON.stringify(imagens, null, 2);
+    }
+
+    function postImage() {
+      const url = document.getElementById("imgUrl").value;
+      if (!url) return alert("Cole uma URL de imagem primeiro!");
+      imagens.push({ id: contadorId++, url, titulo: "Nova imagem (POST)" });
+      renderGallery();
+      document.getElementById("output").textContent =
+        "POST → Nova imagem adicionada:\n" + JSON.stringify(imagens[imagens.length-1], null, 2);
+    }
+
+    function putImage() {
+      if (imagens.length === 0) return;
+      const url = document.getElementById("imgUrl").value || "https://picsum.photos/400/250";
+      imagens[0] = { id: imagens[0].id, url, titulo: "Imagem substituída (PUT)" };
+      renderGallery();
+      document.getElementById("output").textContent =
+        "PUT → Primeira imagem substituída:\n" + JSON.stringify(imagens[0], null, 2);
+    }
+
+    function patchImage() {
+      if (imagens.length === 0) return;
+      imagens[0].titulo = "Título alterado (PATCH)";
+      renderGallery();
+      document.getElementById("output").textContent =
+        "PATCH → Título da primeira imagem atualizado:\n" + JSON.stringify(imagens[0], null, 2);
+    }
+
+    function deleteImage() {
+      if (imagens.length === 0) return;
+      const removida = imagens.pop();
+      renderGallery();
+      document.getElementById("output").textContent =
+        "DELETE → Última imagem removida:\n" + JSON.stringify(removida, null, 2);
+    }
+
+    renderGallery();
+  </script>
+</body>
+</html>
